@@ -1,0 +1,29 @@
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Dependencies (common)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs
+dist/
+build/
+
+# mashiro-tools-lab (WordPress): logs / copies of secrets, bulk vendor, media
+mashiro-tools-lab/tmp-logs/
+mashiro-tools-lab/wp-content/plugins/
+mashiro-tools-lab/wp-content/uploads/
+mashiro-tools-lab/wp-content/cache/
+mashiro-tools-lab/wp-content/upgrade/
+mashiro-tools-lab/wp-content/languages/

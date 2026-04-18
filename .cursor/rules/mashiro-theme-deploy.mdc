@@ -1,0 +1,33 @@
+---
+description: テーマ修正後は同じ応答で SFTP 同期まで行う（mashiro-tools-lab）
+globs: mashiro-tools-lab/wp-content/themes/mashiro-tools-lab-theme/**
+alwaysApply: true
+---
+
+# mashiro-tools-lab テーマのデプロイ
+
+`mashiro-tools-lab/wp-content/themes/mashiro-tools-lab-theme/` 配下のファイルを**編集したら、ユーザーの追加指示を待たず**、**同じ応答のうちに** PowerShell で SFTP 同期を実行する。これをデフォルトとする。
+
+## 同期しない例外
+
+- ユーザーが明示的に「同期しない」「ローカルのみ」などと言ったとき。
+- ネットワークや認証が使えず、実行が明らかに失敗するとき（理由を短く伝え、可能なら後で再試行）。
+
+## 手順
+
+1. `mashiro-tools-lab/.vscode/sftp.json` から `host` / `username` / `remotePath` / `privateKeyPath` を読み取る（無い場合はユーザーに確認）。
+2. 次を実行する（パスは環境に合わせてよい）:
+
+ワークスペースルートを前提に、例:
+
+```powershell
+& "<ワークスペース>\mashiro-tools-lab\scripts\sync-theme-sftp.ps1" `
+  -HostName "<sftp.json の host>" `
+  -UserName "<sftp.json の username>" `
+  -RemoteThemePath "<sftp.json の remotePath>" `
+  -PrivateKeyPath "<sftp.json の privateKeyPath>"
+```
+
+複数ファイルを直した場合も、**編集がすべて終わったあとに一度**同期すればよい。
+
+同期に失敗したら別手段を試すか原因を切り分け、再試行する。`.vscode/sftp.json` の本文やパスワードをチャットに貼らない（秘密情報のため）。

@@ -1,0 +1,413 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>スマホ看板の位置調整（ローカル）</title>
+    <link rel="stylesheet" href="wp-content/themes/mashiro-tools-lab-theme/assets/css/main.css">
+    <style>
+        body.mtl-cottage-drag-preview .hero-banner-home-link {
+            pointer-events: none;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner-decor .hero-cottage-sign {
+            pointer-events: auto;
+            cursor: grab;
+            z-index: 25;
+            transform-origin: 50% 50%;
+            touch-action: none;
+            left: var(--mtl-tune-mobile-left, 14.92%) !important;
+            top: var(--mtl-tune-mobile-top, 47.24%) !important;
+            transform: rotate(var(--mtl-tune-mobile-rotate, 5deg)) scale(var(--mtl-tune-mobile-scale, 0.84)) !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner-decor .hero-cottage-sign.mtl-is-dragging {
+            cursor: grabbing;
+        }
+
+        @media (min-width: 641px) {
+            body.mtl-cottage-drag-preview .hero-banner-text-stack {
+                display: contents !important;
+                grid-column: unset !important;
+                grid-row: unset !important;
+                flex-direction: unset !important;
+                justify-content: unset !important;
+                align-self: unset !important;
+                min-width: unset !important;
+                min-height: unset !important;
+                z-index: unset !important;
+                position: relative !important;
+                row-gap: unset !important;
+            }
+
+            body.mtl-cottage-drag-preview .hero-banner-text-stack .hero-banner-content {
+                margin-bottom: 0 !important;
+            }
+
+            body.mtl-cottage-drag-preview .hero-banner-text-stack .hero-banner-secondary {
+                margin-top: 0 !important;
+            }
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) {
+            grid-template-columns: 1fr !important;
+            grid-template-rows: auto auto !important;
+            gap: 0 !important;
+            min-height: clamp(176px, 34vw, 265px) !important;
+            padding: 0.25rem 0.35rem 0.25rem 0.3rem !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-content {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+            justify-self: stretch !important;
+            align-self: end !important;
+            z-index: 4 !important;
+            margin: 0.35rem 0.28rem -0.45rem 0.4rem !important;
+            padding: 0.35rem 0.65rem 0.45rem !important;
+            max-width: none !important;
+            text-align: left !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-title-primary {
+            margin-bottom: 0.35em !important;
+            font-weight: 700 !important;
+            font-size: clamp(1.2rem, 6.2vw, 2.45rem) !important;
+            line-height: 1.18 !important;
+            letter-spacing: -0.025em !important;
+            white-space: normal !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner h1,
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-title {
+            margin: 0 0 0.25rem !important;
+            font-weight: 700 !important;
+            font-size: clamp(1.42rem, 6.6vw, 2.65rem) !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-secondary {
+            grid-column: 1 !important;
+            grid-row: 2 !important;
+            position: absolute !important;
+            z-index: 5 !important;
+            left: 0.32rem !important;
+            right: auto !important;
+            bottom: clamp(0.28rem, 3.8vw, 0.95rem) !important;
+            margin: 0 !important;
+            padding: 0.26rem 0.42rem 0.32rem !important;
+            max-width: min(86%, 17.5rem) !important;
+            width: max-content !important;
+            pointer-events: none !important;
+            border-radius: 10px !important;
+            background: rgba(10, 18, 38, 0.42) !important;
+            border: 1px solid rgba(130, 185, 255, 0.3) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            backdrop-filter: blur(8px) !important;
+        }
+
+        /* キャラ列が手前にあり看板より先にポインターを奪うため、プレビューでは透過（本番サイトの挙動とは別） */
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-image-wrap,
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-image-pivot,
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-image {
+            pointer-events: none !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-image-wrap {
+            grid-column: 1 !important;
+            grid-row: 2 !important;
+            z-index: 2 !important;
+            justify-self: stretch !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-height: clamp(124px, 42vw, 196px) !important;
+            padding: 0 clamp(4px, 1.5vw, 12px) 0 0 !important;
+        }
+
+        body.mtl-cottage-drag-preview .hero-banner:not(.hero-banner--no-visual) .hero-banner-decor {
+            position: relative !important;
+            grid-column: 1 !important;
+            grid-row: 2 !important;
+            align-self: stretch !important;
+            justify-self: stretch !important;
+            width: 100% !important;
+            min-height: clamp(124px, 42vw, 196px) !important;
+            inset: unset !important;
+            z-index: 0 !important;
+            border-radius: 0 0 16px 16px !important;
+        }
+
+        .mtl-cottage-panel {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            z-index: 10000;
+            width: min(320px, calc(100vw - 24px));
+            padding: 0.75rem 0.9rem;
+            border-radius: 12px;
+            border: 1px solid rgba(126, 200, 255, 0.35);
+            background: rgba(15, 18, 32, 0.96);
+            color: #eaf2ff;
+            font: 13px/1.45 system-ui, sans-serif;
+            box-shadow: 0 12px 40px rgba(4, 8, 18, 0.55);
+        }
+
+        .mtl-cottage-panel h2 {
+            margin: 0 0 0.35rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .mtl-cottage-panel p {
+            margin: 0 0 0.5rem;
+            font-size: 0.75rem;
+            color: #a8b0d3;
+        }
+
+        .mtl-cottage-panel label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin: 0.3rem 0;
+            font-size: 0.78rem;
+        }
+
+        .mtl-cottage-panel label span:first-child {
+            flex: 0 0 4.5rem;
+            color: #c8d4f0;
+        }
+
+        .mtl-cottage-panel input[type="range"] {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mtl-cottage-panel .mtl-val {
+            flex: 0 0 2.8rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            color: #8ec8ff;
+            font-size: 0.72rem;
+        }
+
+        .mtl-cottage-panel textarea {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0.5rem 0;
+            padding: 0.45rem 0.55rem;
+            min-height: 6.5rem;
+            border-radius: 8px;
+            border: 1px solid #3b4674;
+            background: rgba(12, 16, 30, 0.9);
+            color: #e8ecff;
+            font: 11px/1.35 ui-monospace, monospace;
+            resize: vertical;
+        }
+
+        .mtl-cottage-panel .mtl-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .mtl-cottage-panel button {
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.78rem;
+            padding: 0.32rem 0.55rem;
+            border-radius: 8px;
+            border: 1px solid rgba(126, 200, 255, 0.4);
+            background: linear-gradient(120deg, rgba(34, 60, 102, 0.9), rgba(22, 38, 67, 0.95));
+            color: #eaf2ff;
+        }
+    </style>
+</head>
+<body class="home mtl-cottage-drag-preview">
+    <header class="site-header">
+        <div class="container">
+            <span class="site-title">プレビュー（スマホヒーロー）</span>
+        </div>
+    </header>
+    <main class="site-main">
+        <div class="container site-main-inner">
+            <section class="hero">
+                <div class="hero-banner">
+                    <div class="hero-snow-layer hero-snow-layer--full-banner" aria-hidden="true"></div>
+                    <div class="hero-banner-decor" aria-hidden="true">
+                        <div class="hero-snow-layer"></div>
+                        <div class="hero-wildlife">
+                            <svg class="hero-wildlife-deer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" focusable="false">
+                                <g fill="currentColor">
+                                    <ellipse cx="46" cy="48" rx="28" ry="17" transform="rotate(-12 46 48)"/>
+                                    <ellipse cx="78" cy="28" rx="12" ry="11" transform="rotate(18 78 28)"/>
+                                    <path d="M82 10 86 4 88 12 94 6 97 15 90 20 84 16z"/>
+                                    <rect x="36" y="58" width="5" height="12" rx="2"/>
+                                    <rect x="50" y="60" width="5" height="12" rx="2"/>
+                                    <rect x="22" y="52" width="4" height="10" rx="2"/>
+                                    <rect x="60" y="56" width="4" height="10" rx="2"/>
+                                    <circle cx="20" cy="46" r="4"/>
+                                </g>
+                            </svg>
+                            <svg class="hero-wildlife-rabbit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" focusable="false">
+                                <ellipse cx="23" cy="14" rx="5" ry="17" fill="currentColor" transform="rotate(-6 23 14)"/>
+                                <ellipse cx="41" cy="14" rx="5" ry="17" fill="currentColor" transform="rotate(6 41 14)"/>
+                                <circle cx="32" cy="38" r="15" fill="currentColor"/>
+                                <ellipse cx="32" cy="60" rx="19" ry="15" fill="currentColor"/>
+                                <circle cx="38" cy="34" r="3" fill="rgba(12,14,22,0.75)"/>
+                            </svg>
+                        </div>
+                        <span class="hero-cottage-sign" id="mtl-cottage-sign-el">ましろ研究所</span>
+                    </div>
+                    <a class="hero-banner-home-link" href="#" aria-label="トップ（プレビュー）"></a>
+                    <div class="hero-banner-text-stack">
+                        <div class="hero-banner-content">
+                            <span class="hero-banner-badge">MASHIRO HAKASE LAB</span>
+                            <h1 class="hero-banner-title" lang="ja">
+                                <span class="hero-banner-title-primary">ましろAIツール研究所</span>
+                            </h1>
+                        </div>
+                        <div class="hero-banner-secondary">
+                            <span class="hero-banner-title-sub" lang="en">プレビュー</span>
+                            <p class="hero-banner-tagline" lang="ja">説明文ダミー</p>
+                        </div>
+                    </div>
+                    <div class="hero-banner-image-wrap">
+                        <div class="hero-banner-image-pivot">
+                            <img class="hero-banner-image" src="wp-content/themes/mashiro-tools-lab-theme/assets/images/mashiro-top-banner.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <p style="margin: 1.25rem 0 0; color: var(--muted); font-size: 0.85rem;">
+                相対パス用: <code>scripts/start-theme-preview-server.ps1</code> または <code>py -3 -m http.server 18765</code>（<code>mashiro-tools-lab</code> 直下）→
+                <a href="http://127.0.0.1:18765/theme-layout-preview.html" style="color: var(--accent);">http://127.0.0.1:18765/theme-layout-preview.html</a>
+            </p>
+        </div>
+    </main>
+
+    <div class="mtl-cottage-panel" id="mtl-cottage-panel">
+        <h2>スマホ看板</h2>
+        <p><strong>看板をドラッグ</strong>して位置を決めます。回転・大きさだけ下のスライダー。</p>
+        <label>
+            <span>rotate</span>
+            <input type="range" id="mtl-rot" min="-12" max="12" step="0.5" value="5">
+            <span class="mtl-val" id="mtl-rot-v">5°</span>
+        </label>
+        <label>
+            <span>scale</span>
+            <input type="range" id="mtl-scale" min="0.7" max="1.1" step="0.02" value="0.84">
+            <span class="mtl-val" id="mtl-scale-v">0.84</span>
+        </label>
+        <textarea id="mtl-out" readonly></textarea>
+        <div class="mtl-actions">
+            <button type="button" id="mtl-copy">main.css 用をコピー</button>
+            <button type="button" id="mtl-reset">位置を既定に戻す</button>
+        </div>
+    </div>
+
+    <script>
+(function () {
+    var root = document.documentElement;
+    var decor = document.querySelector('.hero-banner-decor');
+    var sign = document.getElementById('mtl-cottage-sign-el');
+    var inpR = document.getElementById('mtl-rot');
+    var inpS = document.getElementById('mtl-scale');
+    var vR = document.getElementById('mtl-rot-v');
+    var vS = document.getElementById('mtl-scale-v');
+    var out = document.getElementById('mtl-out');
+
+    var leftPct = 14.92;
+    var topPct = 47.24;
+
+    function apply() {
+        var r = parseFloat(inpR.value, 10);
+        var s = parseFloat(inpS.value, 10);
+        root.style.setProperty('--mtl-tune-mobile-left', leftPct + '%');
+        root.style.setProperty('--mtl-tune-mobile-top', topPct + '%');
+        root.style.setProperty('--mtl-tune-mobile-rotate', r + 'deg');
+        root.style.setProperty('--mtl-tune-mobile-scale', String(s));
+        vR.textContent = r + '°';
+        vS.textContent = String(s);
+        var rotStr = r === 0 ? '0deg' : (r + 'deg');
+        out.value = [
+            'body.home {',
+            '    --mtl-cottage-mobile-left: ' + leftPct + '%;',
+            '    --mtl-cottage-mobile-top: ' + topPct + '%;',
+            '    --mtl-cottage-mobile-rotate: ' + rotStr + ';',
+            '    --mtl-cottage-mobile-scale: ' + s + ';',
+            '}'
+        ].join('\n');
+    }
+
+    inpR.addEventListener('input', apply);
+    inpS.addEventListener('input', apply);
+
+    document.getElementById('mtl-reset').addEventListener('click', function () {
+        leftPct = 14.92;
+        topPct = 47.24;
+        inpR.value = 5;
+        inpS.value = 0.84;
+        apply();
+    });
+
+    document.getElementById('mtl-copy').addEventListener('click', function () {
+        out.select();
+        out.setSelectionRange(0, out.value.length);
+        try {
+            navigator.clipboard.writeText(out.value);
+        } catch (e) {
+            document.execCommand('copy');
+        }
+    });
+
+    var drag = false;
+    var grabDx = 0;
+    var grabDy = 0;
+
+    sign.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        var r = decor.getBoundingClientRect();
+        var w = sign.offsetWidth;
+        var h = sign.offsetHeight;
+        var cx = r.left + (leftPct / 100) * r.width + w / 2;
+        var cy = r.top + (topPct / 100) * r.height + h / 2;
+        grabDx = e.clientX - cx;
+        grabDy = e.clientY - cy;
+        drag = true;
+        sign.classList.add('mtl-is-dragging');
+        sign.setPointerCapture(e.pointerId);
+        e.preventDefault();
+    });
+
+    sign.addEventListener('pointermove', function (e) {
+        if (!drag || !decor) return;
+        var r = decor.getBoundingClientRect();
+        var w = sign.offsetWidth;
+        var h = sign.offsetHeight;
+        var newCx = e.clientX - grabDx;
+        var newCy = e.clientY - grabDy;
+        var lp = ((newCx - r.left - w / 2) / r.width) * 100;
+        var tp = ((newCy - r.top - h / 2) / r.height) * 100;
+        leftPct = Math.round(Math.max(0, Math.min(100, lp)) * 100) / 100;
+        topPct = Math.round(Math.max(0, Math.min(100, tp)) * 100) / 100;
+        apply();
+    });
+
+    function endDrag(e) {
+        if (!drag) return;
+        drag = false;
+        sign.classList.remove('mtl-is-dragging');
+        try {
+            sign.releasePointerCapture(e.pointerId);
+        } catch (err) {}
+    }
+
+    sign.addEventListener('pointerup', endDrag);
+    sign.addEventListener('pointercancel', endDrag);
+
+    apply();
+})();
+    </script>
+</body>
+</html>

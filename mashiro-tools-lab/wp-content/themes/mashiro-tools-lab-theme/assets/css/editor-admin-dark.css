@@ -1,0 +1,17 @@
+/* Block editor app shell */
+.block-editor-page .edit-post-visual-editor,
+.block-editor-page .editor-styles-wrapper,
+.block-editor-page .interface-interface-skeleton__content {
+    background: #0f1220;
+}
+
+.block-editor-page .editor-styles-wrapper {
+    color: #eef1ff;
+}
+
+.block-editor-page .components-text-control__input,
+.block-editor-page .components-textarea-control__input {
+    background: #171b2f;
+    color: #eef1ff;
+    border-color: #2a3254;
+}

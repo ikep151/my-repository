@@ -1,0 +1,542 @@
+{
+  "character_id": "mashiro_hakase",
+  "version": 1,
+  "assets": [
+    {
+      "id": "mashiro_fullbody_01",
+      "category": "fullbody",
+      "file": "assets/mascot/fullbody/mashiro_fullbody_01.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        180,
+        6,
+        573,
+        643
+      ],
+      "width": 393,
+      "height": 637
+    },
+    {
+      "id": "mashiro_face_01",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_01.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        699,
+        12,
+        924,
+        221
+      ],
+      "width": 225,
+      "height": 209
+    },
+    {
+      "id": "mashiro_props_01",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_01.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        523,
+        92,
+        654,
+        181
+      ],
+      "width": 131,
+      "height": 89
+    },
+    {
+      "id": "mashiro_face_02",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_02.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        539,
+        190,
+        825,
+        420
+      ],
+      "width": 286,
+      "height": 230
+    },
+    {
+      "id": "mashiro_face_03",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_03.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        33,
+        274,
+        264,
+        457
+      ],
+      "width": 231,
+      "height": 183
+    },
+    {
+      "id": "mashiro_face_04",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_04.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        764,
+        447,
+        981,
+        650
+      ],
+      "width": 217,
+      "height": 203
+    },
+    {
+      "id": "mashiro_face_05",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_05.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        49,
+        456,
+        276,
+        642
+      ],
+      "width": 227,
+      "height": 186
+    },
+    {
+      "id": "mashiro_props_02",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_02.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        653,
+        501,
+        756,
+        572
+      ],
+      "width": 103,
+      "height": 71
+    },
+    {
+      "id": "mashiro_props_03",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_03.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______-1a65522c-ce30-4537-b05a-4a36bc7ab230.png",
+      "bbox": [
+        521,
+        519,
+        642,
+        571
+      ],
+      "width": 121,
+      "height": 52
+    },
+    {
+      "id": "mashiro_face_06",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_06.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        425,
+        14,
+        611,
+        197
+      ],
+      "width": 186,
+      "height": 183
+    },
+    {
+      "id": "mashiro_face_07",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_07.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        620,
+        14,
+        812,
+        197
+      ],
+      "width": 192,
+      "height": 183
+    },
+    {
+      "id": "mashiro_face_08",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_08.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        806,
+        15,
+        995,
+        199
+      ],
+      "width": 189,
+      "height": 184
+    },
+    {
+      "id": "mashiro_props_04",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_04.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        23,
+        88,
+        167,
+        133
+      ],
+      "width": 144,
+      "height": 45
+    },
+    {
+      "id": "mashiro_fullbody_02",
+      "category": "fullbody",
+      "file": "assets/mascot/fullbody/mashiro_fullbody_02.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        98,
+        131,
+        496,
+        675
+      ],
+      "width": 398,
+      "height": 544
+    },
+    {
+      "id": "mashiro_face_09",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_09.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        428,
+        230,
+        621,
+        415
+      ],
+      "width": 193,
+      "height": 185
+    },
+    {
+      "id": "mashiro_face_10",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_10.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        624,
+        230,
+        814,
+        415
+      ],
+      "width": 190,
+      "height": 185
+    },
+    {
+      "id": "mashiro_face_11",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_11.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        805,
+        230,
+        1000,
+        415
+      ],
+      "width": 195,
+      "height": 185
+    },
+    {
+      "id": "mashiro_face_12",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_12.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        760,
+        449,
+        966,
+        640
+      ],
+      "width": 206,
+      "height": 191
+    },
+    {
+      "id": "mashiro_face_13",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_13.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______3-e662c77d-a457-4db7-8132-9c5d37237fec.png",
+      "bbox": [
+        507,
+        450,
+        712,
+        640
+      ],
+      "width": 205,
+      "height": 190
+    },
+    {
+      "id": "mashiro_fullbody_03",
+      "category": "fullbody",
+      "file": "assets/mascot/fullbody/mashiro_fullbody_03.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        253,
+        35,
+        666,
+        632
+      ],
+      "width": 413,
+      "height": 597
+    },
+    {
+      "id": "mashiro_props_05",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_05.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        25,
+        104,
+        184,
+        147
+      ],
+      "width": 159,
+      "height": 43
+    },
+    {
+      "id": "mashiro_props_06",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_06.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        556,
+        119,
+        672,
+        200
+      ],
+      "width": 116,
+      "height": 81
+    },
+    {
+      "id": "mashiro_props_07",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_07.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        25,
+        239,
+        185,
+        282
+      ],
+      "width": 160,
+      "height": 43
+    },
+    {
+      "id": "mashiro_props_08",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_08.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        159,
+        277,
+        313,
+        430
+      ],
+      "width": 154,
+      "height": 153
+    },
+    {
+      "id": "mashiro_props_09",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_09.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        21,
+        278,
+        175,
+        430
+      ],
+      "width": 154,
+      "height": 152
+    },
+    {
+      "id": "mashiro_props_10",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_10.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        24,
+        444,
+        174,
+        593
+      ],
+      "width": 150,
+      "height": 149
+    },
+    {
+      "id": "mashiro_props_11",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_11.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        160,
+        444,
+        312,
+        593
+      ],
+      "width": 152,
+      "height": 149
+    },
+    {
+      "id": "mashiro_face_14",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_14.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        364,
+        632,
+        589,
+        676
+      ],
+      "width": 225,
+      "height": 44
+    },
+    {
+      "id": "mashiro_face_15",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_15.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        25,
+        636,
+        215,
+        677
+      ],
+      "width": 190,
+      "height": 41
+    },
+    {
+      "id": "mashiro_face_16",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_16.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        176,
+        666,
+        358,
+        882
+      ],
+      "width": 182,
+      "height": 216
+    },
+    {
+      "id": "mashiro_face_17",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_17.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        19,
+        668,
+        198,
+        950
+      ],
+      "width": 179,
+      "height": 282
+    },
+    {
+      "id": "mashiro_props_12",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_12.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        383,
+        673,
+        510,
+        737
+      ],
+      "width": 127,
+      "height": 64
+    },
+    {
+      "id": "mashiro_props_13",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_13.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        513,
+        680,
+        632,
+        748
+      ],
+      "width": 119,
+      "height": 68
+    },
+    {
+      "id": "mashiro_face_18",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_18.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        365,
+        783,
+        570,
+        827
+      ],
+      "width": 205,
+      "height": 44
+    },
+    {
+      "id": "mashiro_props_14",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_14.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        381,
+        818,
+        485,
+        934
+      ],
+      "width": 104,
+      "height": 116
+    },
+    {
+      "id": "mashiro_props_15",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_15.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        480,
+        824,
+        573,
+        932
+      ],
+      "width": 93,
+      "height": 108
+    },
+    {
+      "id": "mashiro_props_16",
+      "category": "props",
+      "file": "assets/mascot/props/mashiro_props_16.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images______2-8e45726e-0eba-4e30-bb2f-a0a27cc96559.png",
+      "bbox": [
+        555,
+        912,
+        654,
+        1001
+      ],
+      "width": 99,
+      "height": 89
+    },
+    {
+      "id": "mashiro_face_icon_01",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_icon_01.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images_____1-5ccc6e24-cb38-49be-8508-5b89b545d8ed.png",
+      "bbox": null,
+      "width": 195,
+      "height": 195
+    },
+    {
+      "id": "mashiro_face_icon_02",
+      "category": "face",
+      "file": "assets/mascot/face/mashiro_face_icon_02.png",
+      "source_sheet": "c__Users_siked_AppData_Roaming_Cursor_User_workspaceStorage_6090c8785f7f5ed5b590a78153c548c4_images_____2-54a328ad-700c-468a-8623-8459c9263515.png",
+      "bbox": null,
+      "width": 195,
+      "height": 195
+    }
+  ]
+}

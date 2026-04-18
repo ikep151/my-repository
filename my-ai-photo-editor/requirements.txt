@@ -1,0 +1,5 @@
+Pillow==12.2.0
+rembg[cpu]==2.0.74
+tkinterdnd2==0.4.3
+customtkinter==5.2.2
+pyinstaller==6.19.0

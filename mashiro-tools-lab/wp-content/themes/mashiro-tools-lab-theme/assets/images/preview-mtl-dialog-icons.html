@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>mtl-dialog アバター（PNG）確認</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #121520; color: #e8ecff; padding: 1.5rem; line-height: 1.5; }
+        h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+        .row { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+        figure { margin: 0; text-align: center; }
+        .avatar {
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(120, 180, 255, 0.45);
+            background: rgba(0, 0, 0, 0.35);
+            display: block;
+            margin: 0 auto 0.5rem;
+        }
+        figcaption { font-size: 0.85rem; color: #a8b0d3; max-width: 14rem; }
+        .path { font-size: 0.75rem; color: #6e7a9e; word-break: break-all; margin-top: 1.5rem; }
+        p.note { font-size: 0.85rem; color: #8a93b8; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>差し替え対象（プレビュー）</h1>
+    <div class="row">
+        <figure>
+            <img class="avatar" src="front-heading-hakase.png" width="120" height="120" alt="博士" onerror="this.style.opacity='0.35'; this.alt='（未配置）front-heading-hakase.png'">
+            <figcaption><strong>front-heading-hakase.png</strong><br>会話・見出しとも<strong>最優先</strong>（未配置なら下へ）</figcaption>
+        </figure>
+        <figure>
+            <img class="avatar" src="front-heading-ringo.png" width="120" height="120" alt="RINGO">
+            <figcaption><strong>front-heading-ringo.png</strong><br>会話・見出しとも<strong>最優先</strong></figcaption>
+        </figure>
+        <figure>
+            <img class="avatar" src="mtl-dialog-hakase.png" width="120" height="120" alt="博士（フォールバック）">
+            <figcaption><strong>mtl-dialog-hakase.png</strong><br>上が無いときの共通フォールバック</figcaption>
+        </figure>
+        <figure>
+            <img class="avatar" src="mtl-dialog-ringo.png" width="120" height="120" alt="RINGO（フォールバック）">
+            <figcaption><strong>mtl-dialog-ringo.png</strong><br>上が無いときの共通フォールバック</figcaption>
+        </figure>
+    </div>
+    <p class="note">このファイルをダブルクリックするか、Edge / Chrome にドラッグして開いてください。</p>
+    <p class="path">
+        <strong>会話もフロント見出しも同じ順</strong>: ① <code>front-heading-*.png</code> → ② <code>mtl-dialog-*.png</code><br>
+        会話だけ別画像にしたいとき: そのスピーカーの <code>front-heading-*.png</code> を置かないか、テーマでフィルター <code>mtl_dialog_avatar_png_resolution_order</code> を使う。
+    </p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Content iframe/editor styles */
+.editor-styles-wrapper {
+    background: #0f1220;
+    color: #eef1ff;
+}
+
+.editor-styles-wrapper p,
+.editor-styles-wrapper li,
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+    color: #eef1ff;
+}
+
+.editor-styles-wrapper a {
+    color: #86a3ff;
+}
+
+.editor-styles-wrapper .wp-block {
+    max-width: 900px;
+}
